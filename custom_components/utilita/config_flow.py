@@ -92,6 +92,15 @@ class UtilitaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 customer_id = data.get("customer_id")
                 if not customer_id:
                     return None, ""
+                # A successful validation can renew/rotate authentication cookies.
+                # Persist the validated session's live jar, not the original
+                # cookie string pasted into the setup or reauth form.
+                self._cookies = {
+                    name: morsel.value
+                    for name, morsel in session.cookie_jar.filter_cookies(
+                        URL(_UTILITA_BASE)
+                    ).items()
+                }
                 return str(customer_id), resp.headers.get("Cache-Session", "")
         finally:
             session.detach()
