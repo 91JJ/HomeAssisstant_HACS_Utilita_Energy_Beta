@@ -8,6 +8,14 @@
 This integration allows Home Assistant to fetch energy usage, balance, tariff, and payment data from Utilita Energy accounts.  
 A lot of the data is stored within the Attributes so may require other integrations to utilise the data if required.  
 
+## Changelog — v3.1.0
+
+- **Multi-property support** — Monitor multiple Utilita accounts at once, including electricity-only and dual-fuel properties. Each account keeps its own session and cookies.
+- **Session persistence** — Improved cookie storage and renewal, with a 30-minute keepalive and session restoration after Home Assistant restarts.
+- **Improved error handling** — Temporary API failures no longer affect core balance and usage updates.
+- **Supply-aware sensors** — Electricity and gas sensors are only created for supplies on each property.
+- **Payments sensor removed** — The unreliable payments endpoint and sensor have been removed.
+
 ## Changelog — v3.0.0
 
 - **Device card fix** — Sensors are now correctly grouped under a single **Utilita Energy** device card in **Settings → Devices & Services**. Previously, a race condition caused an entity-less device to be created before sensors were registered, which Home Assistant 2025.x filtered from the UI.
